@@ -37,3 +37,18 @@ h3 {
   font-family: $font-heading;
   line-height: 1.2;
 }
+
+// Visible only when reached with the Tab key.
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -10rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: $color-bg;
+  color: $color-text;
+
+  &:focus {
+    top: 0.5rem;
+  }
+}

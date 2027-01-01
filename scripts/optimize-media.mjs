@@ -59,6 +59,9 @@ async function main() {
     let content = await readFile(filePath, "utf8");
     const before = content;
     content = content.replace(/(["'])([^"'<>]+?)\.(jpe?g|png)\1/gi, (match, quote, base, ext) => {
+      // Absolute URLs are social-card images: keep the original JPG/PNG, since
+      // not every link-preview crawler reads WebP.
+      if (/^https?:/i.test(base)) return match;
       return `${quote}${base}.webp${quote}`;
     });
     if (content !== before) {

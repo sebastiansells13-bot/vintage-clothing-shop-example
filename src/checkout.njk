@@ -1,6 +1,7 @@
 ---
 layout: layouts/page.njk
 title: Checkout
+description: "Demo checkout for Marigold & Moth Vintage. No payment is collected."
 permalink: /checkout/
 ---
 <div class="wrapper checkout-page">
@@ -40,7 +41,7 @@ permalink: /checkout/
     <button type="button" id="place-order-btn" class="button-primary" disabled>Place Order (Demo)</button>
   </div>
 
-  <div id="order-confirmation" hidden>
+  <div id="order-confirmation" tabindex="-1" hidden>
     <h2>Order received — thank you!</h2>
     <p>
       This confirms the demo checkout flow worked end to end. In a live version of
