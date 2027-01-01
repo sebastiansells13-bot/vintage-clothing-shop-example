@@ -20,7 +20,8 @@
   nav ul {
     list-style: none;
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
     margin: 0;
     padding: 0;
   }
@@ -34,7 +35,7 @@
 
     &:hover,
     &.is-active {
-      color: $color-accent;
+      color: $color-accent-light;
     }
   }
 }
@@ -173,7 +174,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 2rem;
-  padding: 1.5rem 0 4rem;
+  padding-block: 1.5rem 4rem;
 }
 
 .product-card {
@@ -291,11 +292,16 @@
   border-radius: 0.5rem;
 
   @media (max-width: 40rem) {
-    grid-template-columns: 4rem 1fr;
+    grid-template-columns: 4rem 1fr auto;
     grid-template-areas:
-      "image body"
-      "qty qty"
-      "total remove";
+      "image body remove"
+      "qty qty total";
+
+    .cart-row__image { grid-area: image; }
+    .cart-row__body { grid-area: body; }
+    .cart-row__qty { grid-area: qty; }
+    .cart-row__total { grid-area: total; }
+    .cart-row__remove { grid-area: remove; }
   }
 }
 
@@ -346,6 +352,8 @@
   color: $color-muted;
   cursor: pointer;
   font-size: 1rem;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
 
   &:hover {
     color: $color-accent;
@@ -406,6 +414,7 @@
 
   input {
     flex: 1;
+    min-width: 0; // let it shrink so the button stays inside the panel on phones
     padding: 0.5rem;
     border: 1px solid $color-border;
     border-radius: 0.3rem;
@@ -499,7 +508,7 @@
 }
 
 .contact-details {
-  padding: 2rem 0 4rem;
+  padding-block: 2rem 4rem;
 
   dt {
     font-weight: 700;
@@ -532,7 +541,7 @@
 }
 
 .platform-callout {
-  padding: 3rem 0 4rem;
+  padding-block: 3rem 4rem;
   text-align: center;
   border-top: 1px solid $color-border;
   margin-top: 2rem;

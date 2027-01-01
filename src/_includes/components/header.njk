@@ -1,7 +1,7 @@
 <header class="site-header">
   <div class="wrapper">
     <a class="site-header__brand" href="/">{{ business.name or metadata.title }}</a>
-    <nav>
+    <nav aria-label="Primary">
       <ul>
         {% for item in navigation %}
         <li>

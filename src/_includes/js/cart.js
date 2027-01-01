@@ -194,6 +194,16 @@
     });
   }
 
+  // renderCartPage() rebuilds every row, which drops keyboard focus. Put it
+  // back on the same control, or on the main region if the row is gone.
+  function restoreFocus(id, selector) {
+    var target = document.getElementById("main");
+    document.querySelectorAll("[data-cart-id]").forEach(function (row) {
+      if (row.getAttribute("data-cart-id") === id) target = row.querySelector(selector);
+    });
+    if (target) target.focus();
+  }
+
   function renderCartPage() {
     var itemsEl = document.getElementById("cart-items");
     var emptyEl = document.getElementById("cart-empty");
@@ -217,6 +227,7 @@
     items.forEach(function (item) {
       var row = document.createElement("div");
       row.className = "cart-row";
+      row.setAttribute("data-cart-id", item.product.id);
       row.innerHTML =
         '<img src="' + escapeHtml(assetUrl(item.product.image)) + '" alt="" class="cart-row__image">' +
         '<div class="cart-row__body">' +
@@ -226,24 +237,27 @@
         escapeHtml(item.product.condition) + " · " + formatMoney(item.product.price) + " each</p>" +
         "</div>" +
         '<div class="cart-row__qty">' +
-        '<button type="button" data-qty-decrease>−</button>' +
+        '<button type="button" data-qty-decrease aria-label="Decrease quantity of ' + escapeHtml(item.product.title) + '">−</button>' +
         '<span>' + item.quantity + '</span>' +
-        '<button type="button" data-qty-increase>+</button>' +
+        '<button type="button" data-qty-increase aria-label="Increase quantity of ' + escapeHtml(item.product.title) + '">+</button>' +
         "</div>" +
         '<p class="cart-row__total">' + formatMoney(item.lineTotal) + '</p>' +
-        '<button type="button" class="cart-row__remove" data-remove aria-label="Remove">✕</button>';
+        '<button type="button" class="cart-row__remove" data-remove aria-label="Remove ' + escapeHtml(item.product.title) + '">✕</button>';
 
       row.querySelector("[data-qty-decrease]").addEventListener("click", function () {
         setQuantity(item.product.id, item.quantity - 1);
         renderCartPage();
+        restoreFocus(item.product.id, "[data-qty-decrease]");
       });
       row.querySelector("[data-qty-increase]").addEventListener("click", function () {
         setQuantity(item.product.id, item.quantity + 1);
         renderCartPage();
+        restoreFocus(item.product.id, "[data-qty-increase]");
       });
       row.querySelector("[data-remove]").addEventListener("click", function () {
         removeFromCart(item.product.id);
         renderCartPage();
+        restoreFocus(item.product.id, "[data-remove]");
       });
 
       itemsEl.appendChild(row);
@@ -337,7 +351,10 @@
         renderCartCount();
         if (formEl) formEl.hidden = true;
         var confirmEl = document.getElementById("order-confirmation");
-        if (confirmEl) confirmEl.hidden = false;
+        if (confirmEl) {
+          confirmEl.hidden = false;
+          confirmEl.focus(); // the button just pressed is gone; announce the result
+        }
       });
     }
   }

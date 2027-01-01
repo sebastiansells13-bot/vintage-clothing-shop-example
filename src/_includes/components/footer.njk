@@ -12,7 +12,7 @@
     {% endif %}
     <span>
       {% if business.email %}<a href="mailto:{{ business.email }}">{{ business.email }}</a>{% endif %}
-      {% if business.phone %} · {{ business.phone }}{% endif %}
+      {% if business.phone %} · <span style="white-space:nowrap;">{{ business.phone }}</span>{% endif %}
     </span>
   </div>
 </footer>

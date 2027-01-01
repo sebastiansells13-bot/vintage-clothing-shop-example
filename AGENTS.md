@@ -23,7 +23,7 @@ Keep it up to date as the site diverges from the template.
   GitHub Actions to GitHub Pages)
 - **Templates**: Nunjucks for layouts and pages; Markdown for blog posts
 - **Styling**: Sass, compiled from `src/_includes/css/index.scss` to a content-hashed,
-  cache-busted `index.<hash>.css` (see `assetPaths` in `.eleventy.js`)
+  cache-busted `index.<hash>.css` (see `assetPaths` in `eleventy.config.cjs`)
 - **Content editing**: Pages CMS (`.pages.yml`) — the client edits structured content
   (posts, services, team members, etc.) through a GitHub-authenticated web UI with no
   code exposure. See `CMS-GUIDE.md` for the client-facing walkthrough.
